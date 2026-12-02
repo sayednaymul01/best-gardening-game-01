@@ -1,0 +1,130 @@
+/* Petal Patch — page styling: a warm paper-and-garden look around the
+   canvas, with the calendar, inventories and orders in a side column. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #2e4a2a;
+  color: #2c2318;
+  overflow: hidden;
+}
+
+#app { display: flex; width: 1280px; height: 800px; margin: 0 auto; }
+
+#stage { position: relative; width: 896px; height: 800px; flex: none; }
+#game { display: block; width: 896px; height: 800px; background: #79c76a; }
+
+/* ---- toolbar over the field ---- */
+#toolbar {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: none;
+}
+.tools { display: flex; gap: 8px; pointer-events: auto; }
+.tool-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  width: 86px; padding: 7px 0 5px; border: 3px solid #7a4e2a; border-radius: 14px;
+  background: #fdf6e0; font-size: 21px; cursor: pointer; color: #4a3418;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.25);
+}
+.tool-btn span { font-size: 12.5px; font-weight: 700; }
+.tool-btn.active { background: #ffd94d; border-color: #b57e14; transform: translateY(2px); box-shadow: none; }
+.seed-picker { display: none; gap: 6px; pointer-events: auto; }
+.seed-picker.show { display: flex; }
+.seed-chip {
+  display: flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border: 2.5px solid #7a4e2a; border-radius: 999px; background: #fdf6e0;
+  font-size: 12.5px; font-weight: 700; color: #4a3418; cursor: pointer;
+}
+.seed-chip.active { background: #cdeac0; border-color: #3e8f3e; }
+.seed-chip .dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.3); }
+.seed-chip .n { opacity: 0.65; font-weight: 600; }
+
+/* ---- side column ---- */
+#side {
+  width: 384px; height: 800px; flex: none; overflow: hidden;
+  background: linear-gradient(180deg, #fdf6e0, #f7ead0);
+  border-left: 5px solid #7a4e2a; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+#side h1 { font-size: 23px; color: #3e6b34; letter-spacing: 0.3px; }
+.panel {
+  background: rgba(255,255,255,0.72); border: 2px solid #d9c491; border-radius: 12px;
+  padding: 8px 10px;
+}
+.panel h2 { font-size: 14.5px; color: #6b4a1f; margin-bottom: 6px; }
+
+.cal-head { display: flex; justify-content: space-between; align-items: baseline; }
+#cal-season { font-size: 21px; font-weight: 800; color: #3e6b34; }
+#cal-weather { font-size: 14px; font-weight: 700; color: #7a5a20; }
+.pips { display: flex; gap: 4px; margin: 6px 0 4px; }
+.pip { flex: 1; height: 9px; border-radius: 5px; background: #e2d3ac; border: 1px solid #c9b478; }
+.pip.done { background: #79c76a; }
+.pip.now { background: #ffd94d; box-shadow: 0 0 0 2px #e8ae1c inset; }
+.cal-sub { display: flex; justify-content: space-between; font-size: 12.5px; color: #6b5a38; font-weight: 600; }
+.daybar { height: 7px; border-radius: 4px; background: #e2d3ac; margin: 6px 0 8px; overflow: hidden; }
+#dayfill { height: 100%; width: 0%; background: linear-gradient(90deg, #ffb84d, #ff8c42); }
+
+button.wide {
+  width: 100%; padding: 7px 0; border-radius: 9px; border: 2px solid #7a4e2a;
+  background: #ffd94d; font-weight: 800; font-size: 13.5px; color: #4a3418; cursor: pointer;
+}
+button.wide:hover { background: #ffcf2e; }
+
+.seed-row, .harvest-row, .order-row {
+  display: flex; align-items: center; gap: 7px; padding: 3.5px 0;
+  font-size: 13.5px; border-bottom: 1px dashed rgba(122,78,42,0.18);
+}
+.seed-row:last-child, .harvest-row:last-child, .order-row:last-child { border-bottom: none; }
+.seed-row .dot, .harvest-row .dot { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.3); flex: none; }
+.seed-row .name, .harvest-row .name { font-weight: 700; flex: 1; }
+.seed-row .count, .harvest-row .count { font-weight: 800; color: #3e6b34; min-width: 34px; text-align: right; }
+.seed-row button, .order-row button {
+  padding: 3px 9px; border-radius: 7px; border: 2px solid #7a4e2a; background: #fff;
+  font-size: 12px; font-weight: 800; color: #4a3418; cursor: pointer;
+}
+.seed-row button:hover, .order-row button:hover { background: #ffe9a8; }
+.order-row .name { flex: 1; font-weight: 600; }
+.order-row .reward { font-weight: 800; color: #b57e14; }
+.order-row.met .name { color: #3e6b34; font-weight: 800; }
+
+.log-panel { flex: 1; min-height: 54px; }
+#log { font-size: 12.5px; line-height: 1.45; color: #5a4630; }
+#log div:first-child { color: #2c2318; font-weight: 700; }
+
+.side-foot { display: flex; justify-content: space-between; align-items: center; }
+#mute-btn {
+  padding: 5px 10px; border-radius: 8px; border: 2px solid #7a4e2a; background: #fff;
+  font-size: 12.5px; font-weight: 700; cursor: pointer; color: #4a3418;
+}
+.hint { font-size: 11.5px; color: #8a744e; font-weight: 600; }
+
+/* ---- overlays ---- */
+.overlay {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(24, 42, 20, 0.45); z-index: 10;
+}
+.overlay.hidden { display: none; }
+.card {
+  width: 520px; background: linear-gradient(180deg, #fffdf4, #fdf0cd);
+  border: 4px solid #7a4e2a; border-radius: 22px; padding: 30px 36px; text-align: center;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.4);
+}
+.card .big-flower { font-size: 52px; }
+.card h1 { font-size: 40px; color: #3e6b34; margin: 4px 0 2px; }
+.card .tagline { font-size: 17px; color: #b57e14; font-weight: 700; margin-bottom: 12px; }
+.card .howto { font-size: 14.5px; line-height: 1.55; color: #4a3a22; margin-bottom: 10px; }
+.card .howto.small { font-size: 12.5px; color: #7a6242; }
+.cta {
+  margin-top: 8px; padding: 12px 30px; font-size: 17px; font-weight: 800;
+  border-radius: 999px; border: 3px solid #7a4e2a; background: #79c76a; color: #fff;
+  cursor: pointer; box-shadow: 0 4px 0 #4a7a3c;
+}
+.cta:hover { background: #6bbd5c; }
+.end-stats { display: flex; justify-content: center; gap: 22px; margin: 12px 0 6px; }
+.end-stats .stat { text-align: center; }
+.end-stats .stat b { display: block; font-size: 26px; color: #3e6b34; }
+.end-stats .stat span { font-size: 12px; color: #7a6242; font-weight: 700; }

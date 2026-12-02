@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal Patch — a tiny season of gardening</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="game" width="896" height="800"></canvas>
+    <div id="toolbar">
+      <div class="tools">
+        <button class="tool-btn" data-tool="plant" title="Plant a seed (1)">🌱<span>Plant</span></button>
+        <button class="tool-btn" data-tool="water" title="Water a bed (2)">💧<span>Water</span></button>
+        <button class="tool-btn" data-tool="harvest" title="Harvest a ripe crop (3)">🧺<span>Harvest</span></button>
+        <button class="tool-btn" data-tool="clear" title="Clear a bed or weed (4)">⛏<span>Clear</span></button>
+      </div>
+      <div id="seed-picker" class="seed-picker"></div>
+    </div>
+  </div>
+  <aside id="side">
+    <h1>🌸 Petal Patch</h1>
+    <section class="panel" id="calendar">
+      <div class="cal-head">
+        <span id="cal-season">Spring</span>
+        <span id="cal-weather">☀ Sunny</span>
+      </div>
+      <div id="cal-pips" class="pips"></div>
+      <div class="cal-sub"><span id="cal-day">Day 1 of 32</span><span id="cal-days-left"></span></div>
+      <div class="daybar"><div id="dayfill"></div></div>
+      <button id="nextday-btn" class="wide">🌙 Sleep to the next day</button>
+    </section>
+    <section class="panel">
+      <h2>🪙 Stall &nbsp;·&nbsp; <span id="coins">30</span> coins</h2>
+      <div id="seeds"></div>
+    </section>
+    <section class="panel">
+      <h2>🧺 Harvest basket</h2>
+      <div id="harvest-list"></div>
+      <button id="sell-btn" class="wide">Sell the whole basket</button>
+    </section>
+    <section class="panel">
+      <h2>📜 Orders</h2>
+      <div id="orders"></div>
+    </section>
+    <section class="panel log-panel">
+      <div id="log"></div>
+    </section>
+    <div class="side-foot">
+      <button id="mute-btn">🔊 Sound on</button>
+      <span class="hint">Keys 1–4 tools · N next day</span>
+    </div>
+  </aside>
+</div>
+
+<div id="title-overlay" class="overlay">
+  <div class="card">
+    <div class="big-flower">🌸</div>
+    <h1>Petal Patch</h1>
+    <p class="tagline">A tiny season of gardening</p>
+    <p class="howto">
+      Plant seeds, keep the beds watered, and harvest when the fruit shines.
+      Fill orders from the village, sell at the stall, and grow through all
+      four seasons — spring to winter, 32 days in all.
+    </p>
+    <p class="howto small">🖱 Click a bed with a tool · 🌱 five crops, each with a favourite season · 🌧 rain waters everything</p>
+    <button id="start-btn" class="cta">Start gardening</button>
+  </div>
+</div>
+
+<div id="end-overlay" class="overlay hidden">
+  <div class="card">
+    <div class="big-flower">🏆</div>
+    <h1 id="end-title">Bloom Master</h1>
+    <p class="tagline" id="end-line">The whole valley talks about your garden.</p>
+    <div id="end-stats" class="end-stats"></div>
+    <button id="again-btn" class="cta">Grow another year</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
